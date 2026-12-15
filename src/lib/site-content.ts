@@ -16,9 +16,9 @@ export const business = {
   phoneHref: "tel:+13234334105",
   directionsHref:
     "https://www.google.com/maps/search/?api=1&query=Pelu2+Dog+Club%2C+1427+S+La+Brea+Ave%2C+Los+Angeles%2C+CA+90019",
-  rating: null as string | null,
+  rating: "5.0" as string | null,
   // Not yet verified: set to the confirmed number of reviews (e.g. 32) to show it on the site.
-  reviewCount: null as number | null,
+  reviewCount: 18 as number | null,
   // Not yet verified: set to the exact review-platform URL to show a "Read the reviews" link.
   reviewsUrl: null as string | null,
 };
@@ -37,7 +37,7 @@ export const navLinks = [
 ] as const;
 
 export const intro =
-  "Pelu2 Dog Club is a dog care business on South La Brea Avenue in Los Angeles, California, offering dog boarding, dog day care and dog walking.";
+  "Pelu2 Dog Club is a dog care business on South La Brea Avenue in Los Angeles, California, offering dog boarding, dog day care, dog walking and group hikes.";
 
 export const services = [
   {
@@ -64,9 +64,9 @@ export const services = [
     id: "walking",
     title: "Dog Walking",
     description:
-      "Walks for your dog around the neighborhood. Reach out and tell us about your dog's routine.",
+      "Neighborhood walks and group hikes. Contact us to ask about scheduling.",
     details:
-      "Let us know when your dog usually goes out and what they need from a walk, and we'll follow up with you.",
+      "Group walks include pick-up and drop-off. Tell us about your dog's routine and preferred days.",
     image: walkingAsset.url,
     alt: "A Labrador on a leash walking along a sunny Los Angeles sidewalk",
   },
@@ -124,6 +124,6 @@ export const faqs = [
   },
   {
     q: "What are your opening hours?",
-    a: "Please call +1 323-433-4105 to confirm current hours before visiting.",
+    a: "Public listings show daily hours of 7:00 AM to 8:00 PM. Please call +1 323-433-4105 before visiting to confirm.",
   },
 ] as const;
