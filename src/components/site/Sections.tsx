@@ -322,7 +322,7 @@ export function ReviewsSummary() {
           <Eyebrow>Reviews</Eyebrow>
           <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">Client Love</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            Genuine customer reviews and verified rating details will be published here when available.
+            Pelu2 Dog Club is publicly listed at 5.0 stars from 18 Google reviews. Only genuine customer feedback is featured on this page.
           </p>
           <Link to="/reviews" className={`${btn.outline} mt-7`}>
             Go to reviews
