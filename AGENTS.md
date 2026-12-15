@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All site copy, business details and placeholder flags live in `src/lib/site-content.ts`; sections read from it. Why: the owner's real details replace placeholders in one place.
+- Unverified business claims render with `PlaceholderTag`; never publish them as fact. Why: the brief forbids invented amenities, prices, hours, policies or reviews.
+- The home page is one route with hash-anchor sections (`#services`, `#suites`, `#reviews`, `#faq`, `#book`). Why: the user asked for a single smooth-scrolling page.
+- Booking inquiries: validated by `src/lib/booking-schema.ts`, stored in `booking_inquiries` from `src/lib/booking.functions.ts` (service role, no public access), then `notifyOwner`. Why: every inquiry must reach the owner.
