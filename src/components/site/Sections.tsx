@@ -13,8 +13,6 @@ import {
   intro,
   services,
   steps,
-  suites,
-  testimonialSlots,
   testimonials,
   trustCards,
 } from "@/lib/site-content";
