@@ -43,9 +43,25 @@ describe("booking inquiry validation", () => {
     expect(res.ok === false && res.errors.email).toBeTruthy();
   });
 
-  it("requires at least one night between check-in and check-out", () => {
+  it("requires at least one night for dog boarding", () => {
     const res = validateBooking({ ...valid, checkOut: valid.checkIn }, today);
-    expect(res.ok === false && res.errors.checkOut).toBe("Check-out must be after check-in");
+    expect(res.ok === false && res.errors.checkOut).toBeTruthy();
+  });
+
+  it("allows a same-day request for daycare", () => {
+    const res = validateBooking(
+      { ...valid, service: "Dog Day Care", checkOut: valid.checkIn },
+      today,
+    );
+    expect(res.ok).toBe(true);
+  });
+
+  it("allows a same-day request for dog walking", () => {
+    const res = validateBooking(
+      { ...valid, service: "Dog Walking", checkOut: valid.checkIn },
+      today,
+    );
+    expect(res.ok).toBe(true);
   });
 
   it("rejects a check-out before check-in", () => {
