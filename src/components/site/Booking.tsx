@@ -127,7 +127,7 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
               <CheckCircle2 className="size-12 text-terracotta-deep" aria-hidden="true" />
               <h3 className="mt-5 text-3xl">Inquiry received</h3>
               <p className="mt-3 max-w-sm leading-relaxed text-muted-foreground">
-                Thank you. Your inquiry has been sent to Pelu2 Dog Club. This is a request, not a
+                Thank you. Your inquiry has been received. The team will follow up with you. This is a request, not a
                 confirmed booking. For anything urgent, call {business.phoneDisplay}.
               </p>
               <button
@@ -191,7 +191,7 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
                 <p role="alert" className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive sm:col-span-2">
                   <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   <span>
-                    We couldn't send your inquiry. Please try again, or call {business.phoneDisplay}.
+                    We couldn't save your inquiry. Please try again, or call {business.phoneDisplay}.
                   </span>
                 </p>
               ) : null}
