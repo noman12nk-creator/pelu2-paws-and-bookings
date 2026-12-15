@@ -74,11 +74,28 @@ export const services = [
 
 export const serviceNames = services.map((s) => s.title);
 
+// Customer-review themes from the public business listing; these are review themes, not guarantees.
 export const trustCards = [
-  { icon: "shield", title: "Safety", placeholder: true },
-  { icon: "camera", title: "Daily Photo / Video Updates", placeholder: true },
-  { icon: "trees", title: "Spacious Play Areas", placeholder: true },
-  { icon: "award", title: "Trained Staff", placeholder: true },
+  {
+    icon: "trees",
+    title: "Pack walks & hikes",
+    description: "Customers regularly mention group walks and pack hikes as a favorite part of their dogs' routine.",
+  },
+  {
+    icon: "camera",
+    title: "Photo & video updates",
+    description: "Owners mention receiving photos and videos while their dogs are in the club's care.",
+  },
+  {
+    icon: "shield",
+    title: "Thoughtful introductions",
+    description: "Reviews describe gradual introductions and clear guidance for dogs that need a calmer start.",
+  },
+  {
+    icon: "award",
+    title: "Responsive communication",
+    description: "Customers call out friendly communication and flexibility when plans need to change.",
+  },
 ] as const;
 
 export const suites: { name: string; price: string }[] = [];
