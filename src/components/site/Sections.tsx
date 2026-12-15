@@ -475,7 +475,7 @@ export function About() {
             </a>
           </address>
           <p className="mt-6 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
-            Public listings show daily hours of 7:00 AM – 8:00 PM. They also indicate staff are on site 24/7. Please call to confirm visitor hours before arriving.
+            Public listings show daily hours of 7:00 AM – 8:00 PM. Please call to confirm visitor hours and overnight care arrangements before arriving.
           </p>
         </aside>
       </div>
