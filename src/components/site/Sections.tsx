@@ -141,9 +141,9 @@ export function Trust() {
   return (
     <section className={`${section} border-y border-border bg-card`}>
       <div className={wrap}>
-        <SectionHeading eyebrow="Why Choose Us" title="Why pet parents trust us">
-          These four highlights are placeholders awaiting confirmation from Pelu2 Dog Club — they
-          are not yet stated facts about the business.
+        <SectionHeading eyebrow="Customer Feedback" title="What dog owners mention">
+          Themes drawn from public customer reviews. Every dog's needs are different, so contact the team
+          to discuss the right care and introduction for your dog.
         </SectionHeading>
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {trustCards.map((c) => {
@@ -158,11 +158,8 @@ export function Trust() {
                 </span>
                 <h3 className="mt-6 text-2xl leading-snug">{c.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  Description to be provided by the business.
+                  {c.description}
                 </p>
-                <div className="mt-5">
-                  <PlaceholderTag />
-                </div>
               </li>
             );
           })}
