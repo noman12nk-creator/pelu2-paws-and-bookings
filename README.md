@@ -6,7 +6,7 @@ Responsive, multi-page business website for Pelu2 Dog Club in Los Angeles. Built
 
 The `production-hardening` branch contains the current release candidate. It is not production-approved until the deployment environment is configured and a real booking inquiry has been tested end to end.
 
-- Booking inquiries are submitted through a server function and stored in Supabase.
+- Booking inquiries are submitted through a server function and stored in Supabase. Boarding requires at least one night; day care and walking inquiries may cover a single day.
 - The public client is not intended to read or write the booking table directly; the server uses the Supabase service-role key.
 - Owner notification is attempted after the inquiry is saved. Notification failure does not undo the saved inquiry.
 - A booking inquiry is not an availability check or a confirmed reservation. The business must confirm it with the customer.
