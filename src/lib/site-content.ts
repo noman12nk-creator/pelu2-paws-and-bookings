@@ -17,8 +17,8 @@ export const business = {
   directionsHref:
     "https://www.google.com/maps/search/?api=1&query=Pelu2+Dog+Club%2C+1427+S+La+Brea+Ave%2C+Los+Angeles%2C+CA+90019",
   rating: "5.0" as string | null,
-  // Public listing figure; re-check the review platform before changing this value.
-  reviewCount: 18 as number | null,
+  // Multiple recent public directories report 5.0 from 32 Google reviews (Nov 2026); confirm directly with the owner before launch.
+  reviewCount: 32 as number | null,
   // No verified direct review URL is configured yet, so no outbound reviews link is shown.
   reviewsUrl: null as string | null,
 };
