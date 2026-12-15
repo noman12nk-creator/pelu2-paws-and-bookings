@@ -61,7 +61,7 @@ The email notification integration is a provider-managed service. Confirm that t
 - [ ] A real inquiry is saved to the production Supabase table.
 - [ ] Invalid dates, past dates, and same-day check-in/check-out are rejected.
 - [ ] Owner notification is received and reply-to points to the customer's email.
-- [ ] Notification failure is visible to the operator and does not lose the saved inquiry.
+- [ ] Notification failure is confirmed in server logs during testing; the saved inquiry remains stored even if email delivery fails.
 - [ ] Mobile navigation, forms, links, and layouts are checked at narrow and wide viewport sizes.
 - [ ] All routes, canonical URLs, page titles, metadata, and structured business data are checked on the deployed domain.
 - [ ] 404 and error states are checked.
