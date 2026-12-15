@@ -16,7 +16,7 @@ export const business = {
   phoneHref: "tel:+13234334105",
   directionsHref:
     "https://www.google.com/maps/search/?api=1&query=Pelu2+Dog+Club%2C+1427+S+La+Brea+Ave%2C+Los+Angeles%2C+CA+90019",
-  rating: "5.0",
+  rating: null as string | null,
   // Not yet verified: set to the confirmed number of reviews (e.g. 32) to show it on the site.
   reviewCount: null as number | null,
   // Not yet verified: set to the exact review-platform URL to show a "Read the reviews" link.
@@ -81,15 +81,11 @@ export const trustCards = [
   { icon: "award", title: "Trained Staff", placeholder: true },
 ] as const;
 
-export const suites = [
-  { name: "Suite name 1", price: "Price to be confirmed" },
-  { name: "Suite name 2", price: "Price to be confirmed" },
-  { name: "Suite name 3", price: "Price to be confirmed" },
-] as const;
+export const suites: { name: string; price: string }[] = [];
 
 // Add genuine reviews here: { name: "First name", text: "Review text" }.
 export const testimonials: { name: string; text: string }[] = [];
-export const testimonialSlots = 3;
+export const testimonialSlots = 0;
 
 export const steps = [
   {
