@@ -242,8 +242,7 @@ export function ServiceDetails() {
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{s.description}</p>
               <p className="mt-4 leading-relaxed text-muted-foreground">{s.details}</p>
               <p className="mt-6 rounded-2xl border border-dashed border-input bg-background/60 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-                Pricing, hours and what's included for {s.title.toLowerCase()} haven't been published
-                yet — please ask when you get in touch.
+                Every dog and schedule is different. Contact the team for current availability, pricing and the details of this service before making plans.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link to="/contact" search={{ service: s.title }} className={btn.accent}>
