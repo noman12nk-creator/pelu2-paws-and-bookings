@@ -50,10 +50,10 @@ The email notification integration is a provider-managed service. Confirm that t
 
 1. Confirm the production Supabase project is the intended Pelu2 project.
 2. Confirm `public.booking_inquiries` has the columns expected by `src/lib/booking.functions.ts`.
-3. Apply and verify the SQL in `supabase/migrations/` using the project's approved migration process.
-4. Verify row-level security is enabled and `anon` / `authenticated` cannot read or write inquiry rows directly.
+3. Apply and verify the SQL migration at `drizzle/migrations/0000_create_booking_inquiries.sql` using the project's approved Drizzle / database migration process. The repository does not contain a `supabase/migrations/` directory.
+4. Verify row-level security is enabled and `anon` / `authenticated` cannot read or write inquiry rows directly. The migration enables RLS and adds a restrictive deny-all policy for those roles; verify the effective grants and policies in the production database.
 5. Verify the server-only service role can insert inquiries.
-6. Record any dashboard-applied database changes in migration history before introducing later schema migrations. Do not blindly re-apply a migration that has already been applied manually.
+6. Record any dashboard-applied database changes in the project's Drizzle migration history before introducing later schema migrations. Do not blindly re-apply a migration that has already been applied manually.
 
 ## Pre-launch acceptance checklist
 
