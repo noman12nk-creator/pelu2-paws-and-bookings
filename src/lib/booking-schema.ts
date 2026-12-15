@@ -45,6 +45,18 @@ export const bookingSchema = z
 export type BookingInput = z.infer<typeof bookingSchema>;
 export type BookingErrors = Partial<Record<keyof BookingInput, string>>;
 
+/** Current calendar date at the business location (Los Angeles). */
+export function getBusinessToday(now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
 /** yyyy-mm-dd for a Date, in the given clock (local by default). */
 export function toIsoDate(d: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");
