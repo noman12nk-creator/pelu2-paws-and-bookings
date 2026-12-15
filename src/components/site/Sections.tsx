@@ -436,69 +436,52 @@ export function Faq() {
 
 /** About page: verified introduction, plus honest "not provided yet" blocks. */
 export function About() {
-  const pending = [
-    { title: "Our team", text: "Team details haven't been provided by the business yet." },
-    { title: "Our facilities", text: "Facility details haven't been provided by the business yet." },
-  ];
   return (
-    <>
-      <section className={section}>
-        <div className={`${wrap} grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
-          <div>
-            <Eyebrow>Who We Are</Eyebrow>
-            <p className="mt-5 font-serif text-2xl leading-snug sm:text-3xl">{intro}</p>
-            <h2 className="mt-12 text-3xl">What we offer</h2>
-            <ul className="mt-5 divide-y divide-border border-y border-border">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <Link
-                    to="/services"
-                    hash={s.id}
-                    className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-terracotta-deep"
-                  >
-                    <span className="font-serif text-2xl">{s.title}</span>
-                    <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <aside className="h-fit rounded-3xl border border-border bg-card p-8 shadow-soft">
-            <h2 className="text-3xl">Visit or call</h2>
-            <address className="mt-6 space-y-5 not-italic">
-              <a href={business.directionsHref} target="_blank" rel="noreferrer" className="group flex items-start gap-4">
-                <MapPin className="mt-1 size-5 shrink-0 text-terracotta-deep" aria-hidden="true" />
-                <span className="leading-relaxed">
-                  {business.street},<br />
-                  {business.city}, {business.region} {business.postalCode},<br />
-                  {business.country}
-                  <span className="mt-1 block text-sm font-semibold text-terracotta-deep underline-offset-4 group-hover:underline">
-                    Get directions
-                  </span>
+    <section className={section}>
+      <div className={`${wrap} grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
+        <div>
+          <Eyebrow>Who We Are</Eyebrow>
+          <p className="mt-5 font-serif text-2xl leading-snug sm:text-3xl">{intro}</p>
+          <h2 className="mt-12 text-3xl">What we offer</h2>
+          <ul className="mt-5 divide-y divide-border border-y border-border">
+            {services.map((s) => (
+              <li key={s.id}>
+                <Link
+                  to="/services"
+                  hash={s.id}
+                  className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-terracotta-deep"
+                >
+                  <span className="font-serif text-2xl">{s.title}</span>
+                  <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <aside className="h-fit rounded-3xl border border-border bg-card p-8 shadow-soft">
+          <h2 className="text-3xl">Visit or call</h2>
+          <address className="mt-6 space-y-5 not-italic">
+            <a href={business.directionsHref} target="_blank" rel="noreferrer" className="group flex items-start gap-4">
+              <MapPin className="mt-1 size-5 shrink-0 text-terracotta-deep" aria-hidden="true" />
+              <span className="leading-relaxed">
+                {business.street},<br />
+                {business.city}, {business.region} {business.postalCode},<br />
+                {business.country}
+                <span className="mt-1 block text-sm font-semibold text-terracotta-deep underline-offset-4 group-hover:underline">
+                  Get directions
                 </span>
-              </a>
-              <a href={business.phoneHref} className="group flex items-center gap-4">
-                <Phone className="size-5 shrink-0 text-terracotta-deep" aria-hidden="true" />
-                <span className="group-hover:text-terracotta-deep">{business.phoneDisplay}</span>
-              </a>
-            </address>
-            <p className="mt-6 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
-              Opening hours aren't published yet — please call before visiting.
-            </p>
-          </aside>
-        </div>
-      </section>
-      <section className={`${section} border-t border-border bg-card`}>
-        <div className={`${wrap} grid gap-6 md:grid-cols-2`}>
-          {pending.map((p) => (
-            <div key={p.title} className="rounded-3xl border border-dashed border-input bg-background/60 p-8">
-              <PlaceholderTag>Awaiting details from the business</PlaceholderTag>
-              <h2 className="mt-6 text-3xl">{p.title}</h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{p.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
+              </span>
+            </a>
+            <a href={business.phoneHref} className="group flex items-center gap-4">
+              <Phone className="size-5 shrink-0 text-terracotta-deep" aria-hidden="true" />
+              <span className="group-hover:text-terracotta-deep">{business.phoneDisplay}</span>
+            </a>
+          </address>
+          <p className="mt-6 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
+            Opening hours aren't published yet — please call before visiting.
+          </p>
+        </aside>
+      </div>
+    </section>
   );
 }
