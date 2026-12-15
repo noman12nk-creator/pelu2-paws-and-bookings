@@ -48,6 +48,16 @@ describe("booking inquiry validation", () => {
     expect(res.ok === false && res.errors.checkIn).toBeTruthy();
   });
 
+  it("rejects impossible calendar dates", () => {
+    const res = validateBooking({ ...valid, checkIn: "2027-02-30" }, today);
+    expect(res.ok === false && res.errors.checkIn).toBe("Enter a real calendar date");
+  });
+
+  it("rejects malformed date values", () => {
+    const res = validateBooking({ ...valid, checkOut: "tomorrow" }, today);
+    expect(res.ok === false && res.errors.checkOut).toBeTruthy();
+  });
+
   it("asks for a service when none was picked", () => {
     const { service: _omit, ...rest } = valid;
     const res = validateBooking(rest, today);
