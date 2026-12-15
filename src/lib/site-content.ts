@@ -106,45 +106,57 @@ export const testimonialSlots = 0;
 
 export const steps = [
   {
-    title: "Book a Meet & Greet",
-    description: "Send an inquiry or call us to arrange a time to meet.",
+    title: "Tell us what you need",
+    description: "Choose boarding, day care or walking and share your preferred dates and a little about your dog.",
     placeholder: false,
   },
   {
-    title: "Customize Your Pup's Care Plan",
-    description: "Tell us about your dog's routine, needs and the service you're looking for.",
+    title: "Talk through the details",
+    description: "The Pelu2 team can discuss your dog's routine, care needs, timing and the service you're looking for.",
     placeholder: false,
   },
   {
-    title: "Enjoy Updates While You're Away",
-    description: "Ask the team how they keep in touch during your dog's stay.",
-    placeholder: true,
+    title: "Get your request confirmed",
+    description: "The team will follow up directly to confirm availability, current pricing and the next steps. Your inquiry is not a confirmed booking.",
+    placeholder: false,
   },
 ] as const;
 
 export const faqs = [
   {
     q: "What services does Pelu2 Dog Club offer?",
-    a: "Dog boarding, dog day care, dog walking and group hikes in Los Angeles.",
+    a: "Pelu2 Dog Club lists dog boarding, dog day care, dog walking and group hikes in Los Angeles. Contact the team to find the right option for your dog.",
   },
   {
     q: "Where are you located?",
-    a: "1427 S La Brea Ave, Los Angeles, CA 90019, United States.",
+    a: "1427 S La Brea Ave, Los Angeles, CA 90019, United States. Use the directions link on this website or call +1 323-433-4105 if you need help finding us.",
   },
   {
-    q: "How do I book a stay?",
-    a: "Send a booking inquiry from the Contact & Booking page, or call +1 323-433-4105. An inquiry is a request, not a confirmed booking — the team will follow up with you directly.",
+    q: "How do I request a booking?",
+    a: "Choose your service on the Contact & Booking page, add your preferred dates and contact details, then submit the form. The team will follow up directly. Submitting an inquiry does not reserve a space or confirm a booking.",
   },
   {
-    q: "What are your prices?",
-    a: "Pricing isn't published on this site yet. Please call or send an inquiry for current rates.",
+    q: "When is my booking confirmed?",
+    a: "Your request is only confirmed after Pelu2 Dog Club has contacted you and agreed the availability and details. Please wait for direct confirmation before making plans.",
   },
   {
-    q: "What are your opening hours?",
-    a: "Public listings show daily hours of 7:00 AM to 8:00 PM. Please call +1 323-433-4105 before visiting to confirm.",
+    q: "How much do services cost?",
+    a: "Rates are not published on this website. Call +1 323-433-4105 or send an inquiry for current pricing based on the service and dates you need.",
+  },
+  {
+    q: "What should I include in my inquiry?",
+    a: "Include your dog's name, breed or size, the service you need, your preferred dates and any useful details about your dog's routine. You can add extra information in the message field.",
   },
   {
     q: "Do group walks include pick-up and drop-off?",
-    a: "Pick-up and drop-off are listed as available for group walks only. Contact the team to confirm arrangements.",
+    a: "Pick-up and drop-off are listed for group walks. Contact the team to confirm the route, timing and arrangements for your location.",
+  },
+  {
+    q: "What are your opening hours?",
+    a: "Public listings show daily hours of 7:00 AM to 8:00 PM. Please call +1 323-433-4105 before visiting to confirm current visitor hours.",
+  },
+  {
+    q: "Can I discuss overnight care or special requirements?",
+    a: "Yes. Add your questions to the inquiry message or call the team before booking so you can discuss your dog's needs and the arrangements available.",
   },
 ] as const;
