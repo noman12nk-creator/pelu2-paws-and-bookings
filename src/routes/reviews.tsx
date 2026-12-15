@@ -6,9 +6,9 @@ export const Route = createFileRoute("/reviews")({
   head: () => ({
     meta: [
       { title: "Reviews | Pelu2 Dog Club Los Angeles" },
-      { name: "description", content: "Pelu2 Dog Club in Los Angeles holds a 5.0-star rating. Genuine customer reviews are shown here as they are verified." },
+      { name: "description", content: "Genuine customer reviews and verified rating details for Pelu2 Dog Club in Los Angeles." },
       { property: "og:title", content: "Reviews | Pelu2 Dog Club Los Angeles" },
-      { property: "og:description", content: "Pelu2 Dog Club in Los Angeles holds a 5.0-star rating. Genuine customer reviews are shown here as they are verified." },
+      { property: "og:description", content: "Genuine customer reviews and verified rating details for Pelu2 Dog Club in Los Angeles." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://pelu2-paws-and-bookings.lovable.app/reviews" },
       { name: "twitter:card", content: "summary_large_image" },
