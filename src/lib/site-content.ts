@@ -29,7 +29,7 @@ export const siteUrl = "https://pelu2-paws-and-bookings.lovable.app";
 
 export const navLinks = [
   { label: "Services", to: "/services" },
-  { label: "Suites & Pricing", to: "/suites-pricing" },
+  { label: "Boarding Info", to: "/suites-pricing" },
   { label: "Reviews", to: "/reviews" },
   { label: "About Us", to: "/about" },
   { label: "FAQ", to: "/faq" },
