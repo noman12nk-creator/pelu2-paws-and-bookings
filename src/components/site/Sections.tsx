@@ -25,6 +25,7 @@ const textLink =
   "inline-flex items-center gap-2 text-sm font-semibold text-terracotta-deep underline-offset-4 hover:underline";
 
 function RatingBadge() {
+  if (!business.rating) return null;
   return (
     <div className="inline-flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 shadow-soft">
       <Stars />
@@ -94,13 +95,15 @@ export function Hero() {
             fetchPriority="high"
             className="relative aspect-[4/5] w-full rounded-[2.5rem] object-cover shadow-lift"
           />
-          <div className="absolute -bottom-6 left-4 rounded-2xl border border-border bg-card px-5 py-4 shadow-lift sm:-left-8">
-            <p className="font-serif text-4xl leading-none">{business.rating}</p>
-            <Stars className="mt-2" />
-            <p className="mt-1 text-xs text-muted-foreground">
-              {business.reviewCount !== null ? `from ${business.reviewCount} reviews` : "star rating"}
-            </p>
-          </div>
+          {business.rating ? (
+            <div className="absolute -bottom-6 left-4 rounded-2xl border border-border bg-card px-5 py-4 shadow-lift sm:-left-8">
+              <p className="font-serif text-4xl leading-none">{business.rating}</p>
+              <Stars className="mt-2" />
+              <p className="mt-1 text-xs text-muted-foreground">
+                {business.reviewCount !== null ? `from ${business.reviewCount} reviews` : "star rating"}
+              </p>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>
@@ -266,36 +269,29 @@ export function Suites() {
   return (
     <section className={section}>
       <div className={wrap}>
-        <p className="max-w-2xl rounded-2xl border border-dashed border-terracotta-deep/50 bg-terracotta-soft px-5 py-4 text-sm leading-relaxed text-foreground">
-          <strong className="font-semibold">Not yet available:</strong> suite names, details and prices
-          haven't been provided by Pelu2 Dog Club. The cards below are placeholders, not real
-          offers. For current options and rates, call or send an inquiry.
-        </p>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {suites.map((s) => (
-            <li
-              key={s.name}
-              className="flex flex-col rounded-3xl border border-dashed border-input bg-card p-8 shadow-soft"
-            >
-              <div><PlaceholderTag>Placeholder</PlaceholderTag></div>
-              <h2 className="mt-6 text-3xl">{s.name}</h2>
-              <p className="mt-2 font-serif text-2xl italic text-muted-foreground">{s.price}</p>
-              <p className="mt-6 flex-1 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
-                Suite details to be provided by the business.
-              </p>
-              <Link to="/contact" search={{ service: "Dog Boarding" }} className={`${textLink} mt-6`}>
-                Ask about availability
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mx-auto max-w-2xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft">
+          <h2 className="text-2xl">Ask us about boarding options and rates</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            Suite details and pricing have not been published yet. Contact Pelu2 Dog Club for current availability and rates.
+          </p>
+          <Link to="/contact" search={{ service: "Dog Boarding" }} className={`${btn.accent} mt-6`}>
+            Ask about availability <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
 function RatingCard() {
+  if (!business.rating) {
+    return (
+      <div className="flex w-full max-w-md flex-col items-center rounded-3xl border border-border bg-card px-8 py-8 text-center shadow-soft">
+        <h2 className="font-serif text-3xl">Customer reviews</h2>
+        <p className="mt-3 text-sm text-muted-foreground">Verified rating details will be published when confirmed.</p>
+      </div>
+    );
+  }
   return (
     <div className="flex w-full max-w-md flex-col items-center rounded-3xl border border-border bg-card px-8 py-8 text-center shadow-soft">
       <p className="font-serif text-7xl leading-none">{business.rating}</p>
@@ -328,8 +324,7 @@ export function ReviewsSummary() {
           <Eyebrow>Reviews</Eyebrow>
           <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">Client Love</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            Pelu2 Dog Club holds a {business.rating}-star rating. Individual customer reviews will
-            be shown here once verified ones are provided.
+            Genuine customer reviews and verified rating details will be published here when available.
           </p>
           <Link to="/reviews" className={`${btn.outline} mt-7`}>
             Go to reviews
@@ -346,7 +341,6 @@ export function ReviewsSummary() {
 
 /** Reviews page: rating plus genuine reviews, or marked empty slots. */
 export function Reviews() {
-  const empty = Math.max(0, testimonialSlots - testimonials.length);
   return (
     <section className={section}>
       <div className={wrap}>
@@ -355,8 +349,7 @@ export function Reviews() {
         </div>
         {testimonials.length === 0 ? (
           <p className="mx-auto mt-10 max-w-xl text-center leading-relaxed text-muted-foreground">
-            No customer reviews are published on this site yet. Only genuine, verified reviews
-            will be added — the spaces below are reserved for them.
+            No customer reviews are published on this site yet. Only genuine, verified reviews will be added.
           </p>
         ) : null}
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
@@ -367,19 +360,7 @@ export function Reviews() {
               <p className="mt-6 text-sm font-semibold">{t.name}</p>
             </li>
           ))}
-          {Array.from({ length: empty }, (_, i) => (
-            <li
-              key={`slot-${i}`}
-              className="flex flex-col rounded-3xl border border-dashed border-input bg-card/60 p-7"
-            >
-              <p className="flex-1 font-serif text-xl italic leading-snug text-muted-foreground">
-                Space reserved for a genuine customer review.
-              </p>
-              <div className="mt-6">
-                <PlaceholderTag>Review placeholder</PlaceholderTag>
-              </div>
-            </li>
-          ))}
+
         </ul>
       </div>
     </section>
