@@ -137,7 +137,10 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
               <button
                 type="button"
                 className={`${btn.outline} mt-7`}
-                onClick={() => mutation.reset()}
+                onClick={() => {
+                  mutation.reset();
+                  setCheckInDate("");
+                }}
               >
                 Send another inquiry
               </button>
