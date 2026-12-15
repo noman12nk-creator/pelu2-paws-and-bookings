@@ -16,11 +16,18 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prefer working locally? Install Bun (or use a compatible Node.js setup).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+git clone https://github.com/noman12nk-creator/pelu2-paws-and-bookings.git
+cd pelu2-paws-and-bookings
+bun install
+bun run dev
 ```
+
+## Before deployment
+
+- Configure the required Supabase server environment variables in the hosting environment. Never commit `.env` files or service-role keys.
+- Apply the SQL migrations in `supabase/migrations/` to the connected Supabase project before enabling the updated booking backend.
+- Run `bun run test`, `bun run lint`, and `bun run build` before release.
+- Rotate any credentials that were ever committed to this public repository; removing a file from the current branch does not erase Git history.
