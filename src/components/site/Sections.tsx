@@ -54,8 +54,8 @@ export function Hero() {
               Send a Booking Inquiry
               <ArrowRight aria-hidden="true" />
             </Link>
-            <Link to="/suites-pricing" className={`${btn.outline} px-7 py-3.5`}>
-              View Suites
+            <Link to="/services" className={`${btn.outline} px-7 py-3.5`}>
+              Explore Services
             </Link>
           </div>
           <dl className="mt-10 grid gap-4 border-t border-border pt-7 text-sm sm:grid-cols-2">
