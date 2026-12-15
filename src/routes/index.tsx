@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Hero, Intro, ReviewsSummary, ServicesOverview, Trust } from "@/components/site/Sections";
+import { Hero, Intro, ReviewsSummary, ServicesOverview } from "@/components/site/Sections";
 import { CtaBand } from "@/components/site/shared";
 import { business, siteUrl } from "@/lib/site-content";
 
@@ -52,7 +52,6 @@ function Index() {
       <Hero />
       <Intro />
       <ServicesOverview />
-      <Trust />
       <ReviewsSummary />
       <CtaBand />
     </>
