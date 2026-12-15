@@ -43,6 +43,11 @@ describe("booking inquiry validation", () => {
     expect(res.ok === false && res.errors.email).toBeTruthy();
   });
 
+  it("requires at least one night between check-in and check-out", () => {
+    const res = validateBooking({ ...valid, checkOut: valid.checkIn }, today);
+    expect(res.ok === false && res.errors.checkOut).toBe("Check-out must be after check-in");
+  });
+
   it("rejects a check-out before check-in", () => {
     const res = validateBooking({ ...valid, checkOut: "2027-01-09" }, today);
     expect(res.ok === false && res.errors.checkOut).toBeTruthy();
