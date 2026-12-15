@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { Star } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Phone, Star } from "lucide-react";
+import { business } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 
 const base =
@@ -74,13 +76,75 @@ export function PawMark({ className }: { className?: string }) {
   );
 }
 
-export function Wordmark() {
+export function Wordmark({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="Pelu2 Dog Club — back to top">
+    <Link
+      to="/"
+      {...(onNavigate ? { onClick: onNavigate } : {})}
+      className="flex min-w-0 items-center gap-3"
+      aria-label="Pelu2 Dog Club — home"
+    >
       <PawMark className="size-9 shrink-0" />
       <span className="truncate font-serif text-2xl font-semibold leading-none tracking-tight">
         Pelu2 <span className="font-medium italic text-terracotta-deep">Dog Club</span>
       </span>
-    </a>
+    </Link>
+  );
+}
+
+export const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
+export const section = "py-20 sm:py-28";
+
+export function PageHeader({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="border-b border-border bg-card">
+      <div className={`${wrap} py-16 sm:py-24`}>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h1 className="mt-4 max-w-3xl text-5xl leading-[1.05] text-balance sm:text-6xl">{title}</h1>
+        {children ? (
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{children}</p>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+export function CtaBand({
+  title = "Ready to plan your dog's stay?",
+  text = "Send a booking inquiry or call us — we'll follow up with you directly.",
+}: {
+  title?: string;
+  text?: string;
+}) {
+  return (
+    <section className="bg-primary text-primary-foreground">
+      <div className={`${wrap} flex flex-col items-start gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between`}>
+        <div className="max-w-xl">
+          <h2 className="text-4xl leading-tight sm:text-5xl">{title}</h2>
+          <p className="mt-4 leading-relaxed text-primary-foreground/70">{text}</p>
+        </div>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <Link to="/contact" className={btn.accent}>
+            Book a Stay
+            <ArrowRight aria-hidden="true" />
+          </Link>
+          <a
+            href={business.phoneHref}
+            className={`${btn.outline} border-primary-foreground/30 text-primary-foreground hover:border-primary-foreground/60 hover:bg-primary-foreground/10`}
+          >
+            <Phone aria-hidden="true" />
+            {business.phoneDisplay}
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -33,5 +33,6 @@ use the editor.
 
 - All site copy, business details and placeholder flags live in `src/lib/site-content.ts`; sections read from it. Why: the owner's real details replace placeholders in one place.
 - Unverified business claims render with `PlaceholderTag`; never publish them as fact. Why: the brief forbids invented amenities, prices, hours, policies or reviews.
-- The home page is one route with hash-anchor sections (`#services`, `#suites`, `#reviews`, `#faq`, `#book`). Why: the user asked for a single smooth-scrolling page.
+- Multi-page site: each of Home, Services, Suites & Pricing, Reviews, About, FAQ and Contact & Booking is its own route file with its own head(); header and footer live in `__root.tsx`. Never fold pages back into hash sections of one page. Why: the user requires a genuine multi-page website.
+- `/contact?service=<name>` pre-selects the inquiry form's service. Why: service buttons carry the visitor's choice into the form.
 - Booking inquiries: validated by `src/lib/booking-schema.ts`, stored in `booking_inquiries` from `src/lib/booking.functions.ts` (service role, no public access), then `notifyOwner`. Why: every inquiry must reach the owner.

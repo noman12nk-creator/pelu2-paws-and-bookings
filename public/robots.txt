@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://pelu2-paws-and-bookings.lovable.app/sitemap.xml

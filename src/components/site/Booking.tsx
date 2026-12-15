@@ -48,7 +48,7 @@ function Field({
   );
 }
 
-export function Booking() {
+export function Booking({ defaultService = "" }: { defaultService?: string }) {
   const [errors, setErrors] = useState<BookingErrors>({});
   const submit = useServerFn(submitBookingInquiry);
   const mutation = useMutation({ mutationFn: (data: BookingInput) => submit({ data }) });
@@ -78,7 +78,7 @@ export function Booking() {
   });
 
   return (
-    <section id="book" className="py-20 sm:py-28">
+    <section id="inquiry" className="py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <Eyebrow>Book a Stay</Eyebrow>
@@ -152,7 +152,7 @@ export function Booking() {
               <Field name="service" label="Requested Service" error={errors.service}>
                 <select
                   {...aria("service")}
-                  defaultValue=""
+                  defaultValue={defaultService}
                   className={cn(
                     "w-full appearance-none rounded-xl border border-input bg-background px-4 text-base focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
                     "h-12",

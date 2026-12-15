@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Booking } from "@/components/site/Booking";
-import { Footer } from "@/components/site/Footer";
-import { Header } from "@/components/site/Header";
-import { Faq, Hero, Process, Reviews, Services, Suites, Trust } from "@/components/site/Sections";
-import { business } from "@/lib/site-content";
+import { Hero, Intro, ReviewsSummary, ServicesOverview, Trust } from "@/components/site/Sections";
+import { CtaBand } from "@/components/site/shared";
+import { business, siteUrl } from "@/lib/site-content";
 
 const title = "Pelu2 Dog Club | Dog Boarding, Day Care & Walking in Los Angeles";
 const description =
@@ -14,6 +12,7 @@ const localBusiness = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: business.name,
+  url: `${siteUrl}/`,
   telephone: "+1-323-433-4105",
   address: {
     "@type": "PostalAddress",
@@ -38,8 +37,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${siteUrl}/` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${siteUrl}/` }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusiness) }],
   }),
   component: Index,
@@ -47,19 +48,13 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <main>
-        <Hero />
-        <Trust />
-        <Services />
-        <Suites />
-        <Reviews />
-        <Process />
-        <Faq />
-        <Booking />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <Hero />
+      <Intro />
+      <ServicesOverview />
+      <Trust />
+      <ReviewsSummary />
+      <CtaBand />
+    </>
   );
 }

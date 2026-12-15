@@ -164,12 +164,6 @@
     scroll-padding-top: 5.5rem;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

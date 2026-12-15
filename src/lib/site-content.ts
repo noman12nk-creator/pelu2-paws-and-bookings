@@ -25,12 +25,19 @@ export const business = {
 
 export const heroImage = heroAsset.url;
 
+export const siteUrl = "https://pelu2-paws-and-bookings.lovable.app";
+
 export const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Suites & Pricing", href: "#suites" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Services", to: "/services" },
+  { label: "Suites & Pricing", to: "/suites-pricing" },
+  { label: "Reviews", to: "/reviews" },
+  { label: "About Us", to: "/about" },
+  { label: "FAQ", to: "/faq" },
+  { label: "Contact", to: "/contact" },
 ] as const;
+
+export const intro =
+  "Pelu2 Dog Club is a dog care business on South La Brea Avenue in Los Angeles, California, offering dog boarding, dog day care and dog walking.";
 
 export const services = [
   {
@@ -38,6 +45,8 @@ export const services = [
     title: "Dog Boarding",
     description:
       "Overnight stays for your dog in Los Angeles while you travel. Get in touch to talk through your dates and your dog's needs.",
+    details:
+      "Planning a trip? Send us your dates along with your dog's breed, size and routine, and we'll follow up to talk through the stay.",
     image: boardingAsset.url,
     alt: "A French bulldog asleep on a soft cream blanket",
   },
@@ -46,6 +55,8 @@ export const services = [
     title: "Dog Day Care",
     description:
       "Daytime care for your dog while you're at work or out for the day. Contact us to ask about availability.",
+    details:
+      "Tell us which days you have in mind and a little about your dog, and we'll get back to you about day care.",
     image: daycareAsset.url,
     alt: "Two dogs playing together with a rope toy",
   },
@@ -54,6 +65,8 @@ export const services = [
     title: "Dog Walking",
     description:
       "Walks for your dog around the neighborhood. Reach out and tell us about your dog's routine.",
+    details:
+      "Let us know when your dog usually goes out and what they need from a walk, and we'll follow up with you.",
     image: walkingAsset.url,
     alt: "A Labrador on a leash walking along a sunny Los Angeles sidewalk",
   },
@@ -107,11 +120,11 @@ export const faqs = [
   },
   {
     q: "How do I book a stay?",
-    a: "Send a booking inquiry using the form on this page, or call +1 323-433-4105. An inquiry is a request, not a confirmed booking — the team will follow up with you directly.",
+    a: "Send a booking inquiry from the Contact & Booking page, or call +1 323-433-4105. An inquiry is a request, not a confirmed booking — the team will follow up with you directly.",
   },
   {
     q: "What are your prices?",
-    a: "Pricing isn't published here yet. Please call or send an inquiry for current rates.",
+    a: "Pricing isn't published on this site yet. Please call or send an inquiry for current rates.",
   },
   {
     q: "What are your opening hours?",
