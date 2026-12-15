@@ -51,7 +51,7 @@ export function Hero() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className={`${btn.accent} px-7 py-3.5`}>
-              Schedule a Tour / Book Now
+              Send a Booking Inquiry
               <ArrowRight aria-hidden="true" />
             </Link>
             <Link to="/suites-pricing" className={`${btn.outline} px-7 py-3.5`}>
