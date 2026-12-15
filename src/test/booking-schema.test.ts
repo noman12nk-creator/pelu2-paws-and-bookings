@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateBooking } from "@/lib/booking-schema";
+import { getBusinessToday, validateBooking } from "@/lib/booking-schema";
 
 const valid = {
   ownerName: "Alex",
@@ -16,6 +16,11 @@ const valid = {
 const today = "2027-01-05";
 
 describe("booking inquiry validation", () => {
+  it("uses the Los Angeles business date rather than the visitor or server UTC date", () => {
+    expect(getBusinessToday(new Date("2027-01-05T02:00:00.000Z"))).toBe("2027-01-04");
+    expect(getBusinessToday(new Date("2027-01-05T20:00:00.000Z"))).toBe("2027-01-05");
+  });
+
   it("accepts a complete inquiry", () => {
     expect(validateBooking(valid, today).ok).toBe(true);
   });
