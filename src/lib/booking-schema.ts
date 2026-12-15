@@ -37,9 +37,9 @@ export const bookingSchema = z
     // Hidden field a person leaves empty.
     website: z.string().max(200),
   })
-  .refine((d) => d.checkOut >= d.checkIn, {
+  .refine((d) => d.checkOut > d.checkIn, {
     path: ["checkOut"],
-    message: "Check-out can't be before check-in",
+    message: "Check-out must be after check-in",
   });
 
 export type BookingInput = z.infer<typeof bookingSchema>;
