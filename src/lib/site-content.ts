@@ -144,10 +144,6 @@ export const faqs = [
     a: "Public listings show daily hours of 7:00 AM to 8:00 PM. Please call +1 323-433-4105 before visiting to confirm.",
   },
   {
-    q: "Is staff on site overnight?",
-    a: "Pelu2 Dog Club's public business profile indicates staff are on site 24/7. Call the team to discuss overnight care and your dog's needs.",
-  },
-  {
     q: "Do group walks include pick-up and drop-off?",
     a: "Pick-up and drop-off are listed as available for group walks only. Contact the team to confirm arrangements.",
   },
