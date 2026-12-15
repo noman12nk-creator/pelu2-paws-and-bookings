@@ -41,13 +41,16 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className={`${wrap} grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28 lg:pt-20`}>
-        <div>
+        <div className="relative z-10">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-terracotta/30 bg-terracotta-soft/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta-deep">
+            <span className="size-1.5 rounded-full bg-terracotta-deep" /> Dog care · Los Angeles, California
+          </div>
           <RatingBadge />
-          <h1 className="mt-7 text-5xl leading-[1.02] text-balance sm:text-6xl lg:text-7xl">
-            Where Every Dog Feels <em className="text-terracotta-deep">at Home.</em>
+          <h1 className="mt-7 max-w-2xl text-5xl leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-[5.25rem]">
+            A happier place <span className="block">for your <em className="text-terracotta-deep">best friend.</em></span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Thoughtful dog boarding, daycare, and walking services in Los Angeles.
+            Boarding, day care and neighborhood walks — thoughtful dog care on La Brea Avenue.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className={`${btn.accent} px-7 py-3.5`}>
