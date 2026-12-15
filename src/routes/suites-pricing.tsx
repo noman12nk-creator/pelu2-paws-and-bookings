@@ -5,10 +5,10 @@ import { CtaBand, PageHeader } from "@/components/site/shared";
 export const Route = createFileRoute("/suites-pricing")({
   head: () => ({
     meta: [
-      { title: "Boarding Options & Rates | Pelu2 Dog Club Los Angeles" },
-      { name: "description", content: "Ask Pelu2 Dog Club about boarding options, availability and current rates in Los Angeles." },
-      { property: "og:title", content: "Boarding Options & Rates | Pelu2 Dog Club Los Angeles" },
-      { property: "og:description", content: "Ask Pelu2 Dog Club about boarding options, availability and current rates in Los Angeles." },
+      { title: "Pricing & Availability | Pelu2 Dog Club Los Angeles" },
+      { name: "description", content: "Request current pricing and availability for dog day care, overnight boarding and dog walking at Pelu2 Dog Club in Los Angeles." },
+      { property: "og:title", content: "Pricing & Availability | Pelu2 Dog Club Los Angeles" },
+      { property: "og:description", content: "Request current pricing and availability for dog day care, overnight boarding and dog walking at Pelu2 Dog Club in Los Angeles." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://pelu2-paws-and-bookings.lovable.app/suites-pricing" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -21,11 +21,11 @@ export const Route = createFileRoute("/suites-pricing")({
 function SuitesPricingPage() {
   return (
     <>
-      <PageHeader eyebrow="Boarding Information" title="Boarding options & rates">
-        Ask the team about available boarding arrangements, what is included and current pricing. Details are confirmed directly so you know what to expect before booking.
+      <PageHeader eyebrow="Pricing & Availability" title="Pricing for the care you need">
+        Explore pricing inquiries for day care, overnight boarding and dog walking. The team confirms current rates and availability directly so you know what to expect before booking.
       </PageHeader>
       <Suites />
-      <CtaBand title="Planning a stay?" text="Tell us your dates and what your dog needs. The team will follow up with current availability and pricing." />
+      <CtaBand title="Need a current quote?" text="Tell us which service you need and when. The team will follow up with current availability and pricing." />
     </>
   );
 }
