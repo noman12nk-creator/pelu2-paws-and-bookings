@@ -13,8 +13,6 @@ import {
   intro,
   services,
   steps,
-  suites,
-  testimonialSlots,
   testimonials,
   trustCards,
 } from "@/lib/site-content";
@@ -25,6 +23,7 @@ const textLink =
   "inline-flex items-center gap-2 text-sm font-semibold text-terracotta-deep underline-offset-4 hover:underline";
 
 function RatingBadge() {
+  if (!business.rating) return null;
   return (
     <div className="inline-flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 shadow-soft">
       <Stars />
@@ -42,21 +41,24 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className={`${wrap} grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28 lg:pt-20`}>
-        <div>
+        <div className="relative z-10">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-terracotta/30 bg-terracotta-soft/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta-deep">
+            <span className="size-1.5 rounded-full bg-terracotta-deep" /> Dog care · Los Angeles, California
+          </div>
           <RatingBadge />
-          <h1 className="mt-7 text-5xl leading-[1.02] text-balance sm:text-6xl lg:text-7xl">
-            Where Every Dog Feels <em className="text-terracotta-deep">at Home.</em>
+          <h1 className="mt-7 max-w-2xl text-5xl leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-[5.25rem]">
+            A happier place <span className="block">for your <em className="text-terracotta-deep">best friend.</em></span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Thoughtful dog boarding, daycare, and walking services in Los Angeles.
+            Boarding, day care and neighborhood walks — thoughtful dog care on La Brea Avenue.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className={`${btn.accent} px-7 py-3.5`}>
-              Schedule a Tour / Book Now
+              Send a Booking Inquiry
               <ArrowRight aria-hidden="true" />
             </Link>
-            <Link to="/suites-pricing" className={`${btn.outline} px-7 py-3.5`}>
-              View Suites
+            <Link to="/services" className={`${btn.outline} px-7 py-3.5`}>
+              Explore Services
             </Link>
           </div>
           <dl className="mt-10 grid gap-4 border-t border-border pt-7 text-sm sm:grid-cols-2">
@@ -94,13 +96,15 @@ export function Hero() {
             fetchPriority="high"
             className="relative aspect-[4/5] w-full rounded-[2.5rem] object-cover shadow-lift"
           />
-          <div className="absolute -bottom-6 left-4 rounded-2xl border border-border bg-card px-5 py-4 shadow-lift sm:-left-8">
-            <p className="font-serif text-4xl leading-none">{business.rating}</p>
-            <Stars className="mt-2" />
-            <p className="mt-1 text-xs text-muted-foreground">
-              {business.reviewCount !== null ? `from ${business.reviewCount} reviews` : "star rating"}
-            </p>
-          </div>
+          {business.rating ? (
+            <div className="absolute -bottom-6 left-4 rounded-2xl border border-border bg-card px-5 py-4 shadow-lift sm:-left-8">
+              <p className="font-serif text-4xl leading-none">{business.rating}</p>
+              <Stars className="mt-2" />
+              <p className="mt-1 text-xs text-muted-foreground">
+                {business.reviewCount !== null ? `from ${business.reviewCount} reviews` : "star rating"}
+              </p>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>
@@ -140,9 +144,9 @@ export function Trust() {
   return (
     <section className={`${section} border-y border-border bg-card`}>
       <div className={wrap}>
-        <SectionHeading eyebrow="Why Choose Us" title="Why pet parents trust us">
-          These four highlights are placeholders awaiting confirmation from Pelu2 Dog Club — they
-          are not yet stated facts about the business.
+        <SectionHeading eyebrow="Customer Feedback" title="What dog owners mention">
+          Themes drawn from public customer reviews. Every dog's needs are different, so contact the team
+          to discuss the right care and introduction for your dog.
         </SectionHeading>
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {trustCards.map((c) => {
@@ -157,11 +161,8 @@ export function Trust() {
                 </span>
                 <h3 className="mt-6 text-2xl leading-snug">{c.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  Description to be provided by the business.
+                  {c.description}
                 </p>
-                <div className="mt-5">
-                  <PlaceholderTag />
-                </div>
               </li>
             );
           })}
@@ -241,8 +242,7 @@ export function ServiceDetails() {
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{s.description}</p>
               <p className="mt-4 leading-relaxed text-muted-foreground">{s.details}</p>
               <p className="mt-6 rounded-2xl border border-dashed border-input bg-background/60 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-                Pricing, hours and what's included for {s.title.toLowerCase()} haven't been published
-                yet — please ask when you get in touch.
+                Every dog and schedule is different. Contact the team for current availability, pricing and the details of this service before making plans.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link to="/contact" search={{ service: s.title }} className={btn.accent}>
@@ -263,39 +263,63 @@ export function ServiceDetails() {
 }
 
 export function Suites() {
+  const pricingOptions = [
+    {
+      title: "Dog Day Care",
+      service: "Dog Day Care",
+      description: "Ask about current day-care rates and the days you have in mind.",
+    },
+    {
+      title: "Overnight Boarding",
+      service: "Dog Boarding",
+      description: "Share your check-in and check-out dates to ask about current rates and availability.",
+    },
+    {
+      title: "Dog Walking & Group Hikes",
+      service: "Dog Walking",
+      description: "Ask about walk schedules, group-hike arrangements and current rates.",
+    },
+  ] as const;
+
   return (
     <section className={section}>
       <div className={wrap}>
-        <p className="max-w-2xl rounded-2xl border border-dashed border-terracotta-deep/50 bg-terracotta-soft px-5 py-4 text-sm leading-relaxed text-foreground">
-          <strong className="font-semibold">Not yet available:</strong> suite names, details and prices
-          haven't been provided by Pelu2 Dog Club. The cards below are placeholders, not real
-          offers. For current options and rates, call or send an inquiry.
-        </p>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {suites.map((s) => (
-            <li
-              key={s.name}
-              className="flex flex-col rounded-3xl border border-dashed border-input bg-card p-8 shadow-soft"
-            >
-              <div><PlaceholderTag>Placeholder</PlaceholderTag></div>
-              <h2 className="mt-6 text-3xl">{s.name}</h2>
-              <p className="mt-2 font-serif text-2xl italic text-muted-foreground">{s.price}</p>
-              <p className="mt-6 flex-1 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
-                Suite details to be provided by the business.
-              </p>
-              <Link to="/contact" search={{ service: "Dog Boarding" }} className={`${textLink} mt-6`}>
-                Ask about availability
-                <ArrowRight className="size-4" aria-hidden="true" />
+        <div className="mx-auto max-w-3xl text-center">
+          <Eyebrow>Clear, current information</Eyebrow>
+          <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">Pricing for the care you need</h2>
+          <p className="mt-5 leading-relaxed text-muted-foreground">
+            Pelu2 Dog Club has not published a confirmed rate card online. Choose a service below and send an inquiry for current pricing and availability—no estimated or unverified prices are presented as business rates.
+          </p>
+        </div>
+        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+          {pricingOptions.map((option) => (
+            <li key={option.service} className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-soft">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta-deep">Current rate by inquiry</p>
+              <h3 className="mt-4 font-serif text-3xl">{option.title}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{option.description}</p>
+              <Link to="/contact" search={{ service: option.service }} className={`${btn.accent} mt-7 w-full`}>
+                Request pricing <ArrowRight aria-hidden="true" />
               </Link>
             </li>
           ))}
         </ul>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+          An inquiry is not a reservation. The team must confirm the rate, availability and arrangements with you directly.
+        </p>
       </div>
     </section>
   );
 }
 
 function RatingCard() {
+  if (!business.rating) {
+    return (
+      <div className="flex w-full max-w-md flex-col items-center rounded-3xl border border-border bg-card px-8 py-8 text-center shadow-soft">
+        <h2 className="font-serif text-3xl">Customer reviews</h2>
+        <p className="mt-3 text-sm text-muted-foreground">Verified rating details will be published when confirmed.</p>
+      </div>
+    );
+  }
   return (
     <div className="flex w-full max-w-md flex-col items-center rounded-3xl border border-border bg-card px-8 py-8 text-center shadow-soft">
       <p className="font-serif text-7xl leading-none">{business.rating}</p>
@@ -328,8 +352,7 @@ export function ReviewsSummary() {
           <Eyebrow>Reviews</Eyebrow>
           <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">Client Love</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            Pelu2 Dog Club holds a {business.rating}-star rating. Individual customer reviews will
-            be shown here once verified ones are provided.
+            Public business directories currently show a 5.0-star Google rating. Review totals vary between listings, so no review count is stated here. Only genuine customer feedback is featured on this page.
           </p>
           <Link to="/reviews" className={`${btn.outline} mt-7`}>
             Go to reviews
@@ -346,7 +369,6 @@ export function ReviewsSummary() {
 
 /** Reviews page: rating plus genuine reviews, or marked empty slots. */
 export function Reviews() {
-  const empty = Math.max(0, testimonialSlots - testimonials.length);
   return (
     <section className={section}>
       <div className={wrap}>
@@ -355,8 +377,7 @@ export function Reviews() {
         </div>
         {testimonials.length === 0 ? (
           <p className="mx-auto mt-10 max-w-xl text-center leading-relaxed text-muted-foreground">
-            No customer reviews are published on this site yet. Only genuine, verified reviews
-            will be added — the spaces below are reserved for them.
+            No customer reviews are published on this site yet. Only genuine, verified reviews will be added.
           </p>
         ) : null}
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
@@ -367,19 +388,7 @@ export function Reviews() {
               <p className="mt-6 text-sm font-semibold">{t.name}</p>
             </li>
           ))}
-          {Array.from({ length: empty }, (_, i) => (
-            <li
-              key={`slot-${i}`}
-              className="flex flex-col rounded-3xl border border-dashed border-input bg-card/60 p-7"
-            >
-              <p className="flex-1 font-serif text-xl italic leading-snug text-muted-foreground">
-                Space reserved for a genuine customer review.
-              </p>
-              <div className="mt-6">
-                <PlaceholderTag>Review placeholder</PlaceholderTag>
-              </div>
-            </li>
-          ))}
+
         </ul>
       </div>
     </section>
@@ -457,69 +466,52 @@ export function Faq() {
 
 /** About page: verified introduction, plus honest "not provided yet" blocks. */
 export function About() {
-  const pending = [
-    { title: "Our team", text: "Team details haven't been provided by the business yet." },
-    { title: "Our facilities", text: "Facility details haven't been provided by the business yet." },
-  ];
   return (
-    <>
-      <section className={section}>
-        <div className={`${wrap} grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
-          <div>
-            <Eyebrow>Who We Are</Eyebrow>
-            <p className="mt-5 font-serif text-2xl leading-snug sm:text-3xl">{intro}</p>
-            <h2 className="mt-12 text-3xl">What we offer</h2>
-            <ul className="mt-5 divide-y divide-border border-y border-border">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <Link
-                    to="/services"
-                    hash={s.id}
-                    className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-terracotta-deep"
-                  >
-                    <span className="font-serif text-2xl">{s.title}</span>
-                    <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <aside className="h-fit rounded-3xl border border-border bg-card p-8 shadow-soft">
-            <h2 className="text-3xl">Visit or call</h2>
-            <address className="mt-6 space-y-5 not-italic">
-              <a href={business.directionsHref} target="_blank" rel="noreferrer" className="group flex items-start gap-4">
-                <MapPin className="mt-1 size-5 shrink-0 text-terracotta-deep" aria-hidden="true" />
-                <span className="leading-relaxed">
-                  {business.street},<br />
-                  {business.city}, {business.region} {business.postalCode},<br />
-                  {business.country}
-                  <span className="mt-1 block text-sm font-semibold text-terracotta-deep underline-offset-4 group-hover:underline">
-                    Get directions
-                  </span>
+    <section className={section}>
+      <div className={`${wrap} grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
+        <div>
+          <Eyebrow>Who We Are</Eyebrow>
+          <p className="mt-5 font-serif text-2xl leading-snug sm:text-3xl">{intro}</p>
+          <h2 className="mt-12 text-3xl">What we offer</h2>
+          <ul className="mt-5 divide-y divide-border border-y border-border">
+            {services.map((s) => (
+              <li key={s.id}>
+                <Link
+                  to="/services"
+                  hash={s.id}
+                  className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-terracotta-deep"
+                >
+                  <span className="font-serif text-2xl">{s.title}</span>
+                  <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <aside className="h-fit rounded-3xl border border-border bg-card p-8 shadow-soft">
+          <h2 className="text-3xl">Visit or call</h2>
+          <address className="mt-6 space-y-5 not-italic">
+            <a href={business.directionsHref} target="_blank" rel="noreferrer" className="group flex items-start gap-4">
+              <MapPin className="mt-1 size-5 shrink-0 text-terracotta-deep" aria-hidden="true" />
+              <span className="leading-relaxed">
+                {business.street},<br />
+                {business.city}, {business.region} {business.postalCode},<br />
+                {business.country}
+                <span className="mt-1 block text-sm font-semibold text-terracotta-deep underline-offset-4 group-hover:underline">
+                  Get directions
                 </span>
-              </a>
-              <a href={business.phoneHref} className="group flex items-center gap-4">
-                <Phone className="size-5 shrink-0 text-terracotta-deep" aria-hidden="true" />
-                <span className="group-hover:text-terracotta-deep">{business.phoneDisplay}</span>
-              </a>
-            </address>
-            <p className="mt-6 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
-              Opening hours aren't published yet — please call before visiting.
-            </p>
-          </aside>
-        </div>
-      </section>
-      <section className={`${section} border-t border-border bg-card`}>
-        <div className={`${wrap} grid gap-6 md:grid-cols-2`}>
-          {pending.map((p) => (
-            <div key={p.title} className="rounded-3xl border border-dashed border-input bg-background/60 p-8">
-              <PlaceholderTag>Awaiting details from the business</PlaceholderTag>
-              <h2 className="mt-6 text-3xl">{p.title}</h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{p.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
+              </span>
+            </a>
+            <a href={business.phoneHref} className="group flex items-center gap-4">
+              <Phone className="size-5 shrink-0 text-terracotta-deep" aria-hidden="true" />
+              <span className="group-hover:text-terracotta-deep">{business.phoneDisplay}</span>
+            </a>
+          </address>
+          <p className="mt-6 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
+            Public listings show daily hours of 7:00 AM – 8:00 PM. Please call to confirm visitor hours and overnight care arrangements before arriving.
+          </p>
+        </aside>
+      </div>
+    </section>
   );
 }

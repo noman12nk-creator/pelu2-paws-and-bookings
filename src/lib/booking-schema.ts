@@ -1,7 +1,18 @@
 import { z } from "zod";
 import { serviceNames } from "./site-content";
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date");
+const isoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date")
+  .refine((value) => {
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return (
+      date.getUTCFullYear() === year &&
+      date.getUTCMonth() === month - 1 &&
+      date.getUTCDate() === day
+    );
+  }, "Enter a real calendar date");
 
 export const bookingSchema = z
   .object({
@@ -26,13 +37,28 @@ export const bookingSchema = z
     // Hidden field a person leaves empty.
     website: z.string().max(200),
   })
-  .refine((d) => d.checkOut >= d.checkIn, {
-    path: ["checkOut"],
-    message: "Check-out can't be before check-in",
-  });
+  .refine(
+    (d) => (d.service === "Dog Boarding" ? d.checkOut > d.checkIn : d.checkOut >= d.checkIn),
+    {
+      path: ["checkOut"],
+      message: "Dog boarding needs at least one night; for day care or walking, the end date can be the same day but not earlier.",
+    },
+  );
 
 export type BookingInput = z.infer<typeof bookingSchema>;
 export type BookingErrors = Partial<Record<keyof BookingInput, string>>;
+
+/** Current calendar date at the business location (Los Angeles). */
+export function getBusinessToday(now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
 
 /** yyyy-mm-dd for a Date, in the given clock (local by default). */
 export function toIsoDate(d: Date): string {

@@ -5,10 +5,10 @@ import { CtaBand, PageHeader } from "@/components/site/shared";
 export const Route = createFileRoute("/reviews")({
   head: () => ({
     meta: [
-      { title: "Reviews | Pelu2 Dog Club Los Angeles" },
-      { name: "description", content: "Pelu2 Dog Club in Los Angeles holds a 5.0-star rating. Genuine customer reviews are shown here as they are verified." },
-      { property: "og:title", content: "Reviews | Pelu2 Dog Club Los Angeles" },
-      { property: "og:description", content: "Pelu2 Dog Club in Los Angeles holds a 5.0-star rating. Genuine customer reviews are shown here as they are verified." },
+      { title: "Customer Feedback | Pelu2 Dog Club Los Angeles" },
+      { name: "description", content: "See the publicly listed rating context for Pelu2 Dog Club in Los Angeles. Individual customer reviews are not reproduced on this website." },
+      { property: "og:title", content: "Customer Feedback | Pelu2 Dog Club Los Angeles" },
+      { property: "og:description", content: "See the publicly listed rating context for Pelu2 Dog Club in Los Angeles. Individual customer reviews are not reproduced on this website." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://pelu2-paws-and-bookings.lovable.app/reviews" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/reviews")({
 function ReviewsPage() {
   return (
     <>
-      <PageHeader eyebrow="Reviews" title="Client Love">
-        Only genuine, verified customer reviews appear on this page.
+      <PageHeader eyebrow="Customer Feedback" title="Customer feedback">
+        We only publish genuine, verified customer reviews. Individual reviews are not reproduced on this website yet.
       </PageHeader>
       <Reviews />
       <CtaBand />

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitBookingInquiry } from "@/lib/booking.functions";
-import { toIsoDate, validateBooking, type BookingErrors, type BookingInput } from "@/lib/booking-schema";
+import { getBusinessToday, validateBooking, type BookingErrors, type BookingInput } from "@/lib/booking-schema";
 import { business, serviceNames } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 import { Eyebrow, btn } from "./shared";
@@ -50,6 +50,10 @@ function Field({
 
 export function Booking({ defaultService = "" }: { defaultService?: string }) {
   const [errors, setErrors] = useState<BookingErrors>({});
+  const [checkInDate, setCheckInDate] = useState("");
+  const [selectedService, setSelectedService] = useState(defaultService);
+  const isBoarding = selectedService === "Dog Boarding";
+  const businessToday = getBusinessToday();
   const submit = useServerFn(submitBookingInquiry);
   const mutation = useMutation({ mutationFn: (data: BookingInput) => submit({ data }) });
   const sent = mutation.data?.ok === true;
@@ -59,7 +63,7 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
     e.preventDefault();
     if (mutation.isPending) return;
     const raw = Object.fromEntries(new FormData(e.currentTarget).entries());
-    const result = validateBooking(raw, toIsoDate(new Date()));
+    const result = validateBooking(raw, businessToday);
     if (!result.ok) {
       setErrors(result.errors);
       const first = Object.keys(result.errors)[0];
@@ -81,8 +85,8 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
     <section id="inquiry" className="py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
-          <Eyebrow>Book a Stay</Eyebrow>
-          <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">Send a booking inquiry</h2>
+          <Eyebrow>Contact & Booking</Eyebrow>
+          <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">Tell us what your dog needs</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
             Tell us about your dog and the dates you have in mind. This is an inquiry, not a
             confirmed booking — the team will follow up with you directly.
@@ -127,13 +131,16 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
               <CheckCircle2 className="size-12 text-terracotta-deep" aria-hidden="true" />
               <h3 className="mt-5 text-3xl">Inquiry received</h3>
               <p className="mt-3 max-w-sm leading-relaxed text-muted-foreground">
-                Thank you. Your inquiry has been sent to Pelu2 Dog Club. This is a request, not a
+                Thank you. Your inquiry has been received. The team will follow up with you. This is a request, not a
                 confirmed booking. For anything urgent, call {business.phoneDisplay}.
               </p>
               <button
                 type="button"
                 className={`${btn.outline} mt-7`}
-                onClick={() => mutation.reset()}
+                onClick={() => {
+                  mutation.reset();
+                  setCheckInDate("");
+                }}
               >
                 Send another inquiry
               </button>
@@ -152,7 +159,8 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
               <Field name="service" label="Requested Service" error={errors.service}>
                 <select
                   {...aria("service")}
-                  defaultValue={defaultService}
+                  value={selectedService}
+                  onChange={(event) => setSelectedService(event.currentTarget.value)}
                   className={cn(
                     "w-full appearance-none rounded-xl border border-input bg-background px-4 text-base focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
                     "h-12",
@@ -168,11 +176,11 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
                   ))}
                 </select>
               </Field>
-              <Field name="checkIn" label="Check-in Date" error={errors.checkIn}>
-                <Input {...aria("checkIn")} type="date" className={fieldClass} />
+              <Field name="checkIn" label={isBoarding ? "Check-in Date" : "Start Date"} error={errors.checkIn}>
+                <Input {...aria("checkIn")} type="date" min={businessToday} onChange={(event) => setCheckInDate(event.currentTarget.value)} className={fieldClass} />
               </Field>
-              <Field name="checkOut" label="Check-out Date" error={errors.checkOut}>
-                <Input {...aria("checkOut")} type="date" className={fieldClass} />
+              <Field name="checkOut" label={isBoarding ? "Check-out Date" : "End Date"} error={errors.checkOut}>
+                <Input {...aria("checkOut")} type="date" min={checkInDate || businessToday} className={fieldClass} />
               </Field>
               <Field name="phone" label="Phone Number" error={errors.phone}>
                 <Input {...aria("phone")} type="tel" autoComplete="tel" maxLength={30} className={fieldClass} />
@@ -191,7 +199,7 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
                 <p role="alert" className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive sm:col-span-2">
                   <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   <span>
-                    We couldn't send your inquiry. Please try again, or call {business.phoneDisplay}.
+                    We couldn't save your inquiry. Please try again, or call {business.phoneDisplay}.
                   </span>
                 </p>
               ) : null}

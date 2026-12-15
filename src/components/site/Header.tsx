@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { business, navLinks } from "@/lib/site-content";
 import { Wordmark, btn } from "./shared";
 
@@ -24,8 +24,11 @@ export function Header() {
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-3">
+          <a href={business.phoneHref} aria-label="Call Pelu2 Dog Club" className="hidden size-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-terracotta hover:text-terracotta-deep xl:inline-flex">
+            <Phone className="size-4" aria-hidden="true" />
+          </a>
           <Link to="/contact" onClick={close} className={`${btn.accent} px-5 py-2.5 max-sm:hidden`}>
-            Book a Stay
+            Start an Inquiry <ArrowUpRight aria-hidden="true" />
           </Link>
           <button
             type="button"
@@ -75,6 +78,10 @@ export function Header() {
           </div>
         </nav>
       ) : null}
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-border/80 bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-soft backdrop-blur-xl sm:hidden">
+        <a href={business.phoneHref} className={`${btn.outline} min-h-11 px-3`}><Phone aria-hidden="true" /> Call Us</a>
+        <Link to="/contact" onClick={close} className={`${btn.accent} min-h-11 px-3`}>Send Inquiry <ArrowUpRight aria-hidden="true" /></Link>
+      </div>
     </header>
   );
 }

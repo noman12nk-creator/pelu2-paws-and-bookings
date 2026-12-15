@@ -16,10 +16,10 @@ export const business = {
   phoneHref: "tel:+13234334105",
   directionsHref:
     "https://www.google.com/maps/search/?api=1&query=Pelu2+Dog+Club%2C+1427+S+La+Brea+Ave%2C+Los+Angeles%2C+CA+90019",
-  rating: "5.0",
-  // Not yet verified: set to the confirmed number of reviews (e.g. 32) to show it on the site.
+  rating: "5.0" as string | null,
+  // Public directories disagree on the review total; omit the count until the Google profile is verified.
   reviewCount: null as number | null,
-  // Not yet verified: set to the exact review-platform URL to show a "Read the reviews" link.
+  // No verified direct review URL is configured yet, so no outbound reviews link is shown.
   reviewsUrl: null as string | null,
 };
 
@@ -29,7 +29,7 @@ export const siteUrl = "https://pelu2-paws-and-bookings.lovable.app";
 
 export const navLinks = [
   { label: "Services", to: "/services" },
-  { label: "Suites & Pricing", to: "/suites-pricing" },
+  { label: "Pricing & Availability", to: "/suites-pricing" },
   { label: "Reviews", to: "/reviews" },
   { label: "About Us", to: "/about" },
   { label: "FAQ", to: "/faq" },
@@ -37,7 +37,7 @@ export const navLinks = [
 ] as const;
 
 export const intro =
-  "Pelu2 Dog Club is a dog care business on South La Brea Avenue in Los Angeles, California, offering dog boarding, dog day care and dog walking.";
+  "Pelu2 Dog Club is a dog care business on South La Brea Avenue in Los Angeles, California, offering dog boarding, dog day care, dog walking and group hikes.";
 
 export const services = [
   {
@@ -64,9 +64,9 @@ export const services = [
     id: "walking",
     title: "Dog Walking",
     description:
-      "Walks for your dog around the neighborhood. Reach out and tell us about your dog's routine.",
+      "Neighborhood walks and group hikes. Contact us to ask about scheduling.",
     details:
-      "Let us know when your dog usually goes out and what they need from a walk, and we'll follow up with you.",
+      "Group walks include pick-up and drop-off. Tell us about your dog's routine and preferred days.",
     image: walkingAsset.url,
     alt: "A Labrador on a leash walking along a sunny Los Angeles sidewalk",
   },
@@ -74,60 +74,89 @@ export const services = [
 
 export const serviceNames = services.map((s) => s.title);
 
+// Customer-review themes from the public business listing; these are review themes, not guarantees.
 export const trustCards = [
-  { icon: "shield", title: "Safety", placeholder: true },
-  { icon: "camera", title: "Daily Photo / Video Updates", placeholder: true },
-  { icon: "trees", title: "Spacious Play Areas", placeholder: true },
-  { icon: "award", title: "Trained Staff", placeholder: true },
+  {
+    icon: "trees",
+    title: "Pack walks & hikes",
+    description: "Customers regularly mention group walks and pack hikes as a favorite part of their dogs' routine.",
+  },
+  {
+    icon: "camera",
+    title: "Photo & video updates",
+    description: "Owners mention receiving photos and videos while their dogs are in the club's care.",
+  },
+  {
+    icon: "shield",
+    title: "Thoughtful introductions",
+    description: "Reviews describe gradual introductions and clear guidance for dogs that need a calmer start.",
+  },
+  {
+    icon: "award",
+    title: "Responsive communication",
+    description: "Customers call out friendly communication and flexibility when plans need to change.",
+  },
 ] as const;
 
-export const suites = [
-  { name: "Suite name 1", price: "Price to be confirmed" },
-  { name: "Suite name 2", price: "Price to be confirmed" },
-  { name: "Suite name 3", price: "Price to be confirmed" },
-] as const;
+export const suites: { name: string; price: string }[] = [];
 
 // Add genuine reviews here: { name: "First name", text: "Review text" }.
 export const testimonials: { name: string; text: string }[] = [];
-export const testimonialSlots = 3;
+export const testimonialSlots = 0;
 
 export const steps = [
   {
-    title: "Book a Meet & Greet",
-    description: "Send an inquiry or call us to arrange a time to meet.",
+    title: "Tell us what you need",
+    description: "Choose boarding, day care or walking and share your preferred dates and a little about your dog.",
     placeholder: false,
   },
   {
-    title: "Customize Your Pup's Care Plan",
-    description: "Tell us about your dog's routine, needs and the service you're looking for.",
+    title: "Talk through the details",
+    description: "The Pelu2 team can discuss your dog's routine, care needs, timing and the service you're looking for.",
     placeholder: false,
   },
   {
-    title: "Enjoy Updates While You're Away",
-    description: "Ask the team how they keep in touch during your dog's stay.",
-    placeholder: true,
+    title: "Get your request confirmed",
+    description: "The team will follow up directly to confirm availability, current pricing and the next steps. Your inquiry is not a confirmed booking.",
+    placeholder: false,
   },
 ] as const;
 
 export const faqs = [
   {
     q: "What services does Pelu2 Dog Club offer?",
-    a: "Dog boarding, dog day care and dog walking in Los Angeles.",
+    a: "Pelu2 Dog Club lists dog boarding, dog day care, dog walking and group hikes in Los Angeles. Contact the team to find the right option for your dog.",
   },
   {
     q: "Where are you located?",
-    a: "1427 S La Brea Ave, Los Angeles, CA 90019, United States.",
+    a: "1427 S La Brea Ave, Los Angeles, CA 90019, United States. Use the directions link on this website or call +1 323-433-4105 if you need help finding us.",
   },
   {
-    q: "How do I book a stay?",
-    a: "Send a booking inquiry from the Contact & Booking page, or call +1 323-433-4105. An inquiry is a request, not a confirmed booking — the team will follow up with you directly.",
+    q: "How do I request a booking?",
+    a: "Choose your service on the Contact & Booking page, add your preferred dates and contact details, then submit the form. The team will follow up directly. Submitting an inquiry does not reserve a space or confirm a booking.",
   },
   {
-    q: "What are your prices?",
-    a: "Pricing isn't published on this site yet. Please call or send an inquiry for current rates.",
+    q: "When is my booking confirmed?",
+    a: "Your request is only confirmed after Pelu2 Dog Club has contacted you and agreed the availability and details. Please wait for direct confirmation before making plans.",
+  },
+  {
+    q: "How much do services cost?",
+    a: "Rates are not published on this website. Call +1 323-433-4105 or send an inquiry for current pricing based on the service and dates you need.",
+  },
+  {
+    q: "What should I include in my inquiry?",
+    a: "Include your dog's name, breed or size, the service you need, your preferred dates and any useful details about your dog's routine. You can add extra information in the message field.",
+  },
+  {
+    q: "Do group walks include pick-up and drop-off?",
+    a: "Pick-up and drop-off are listed for group walks. Contact the team to confirm the route, timing and arrangements for your location.",
   },
   {
     q: "What are your opening hours?",
-    a: "Please call +1 323-433-4105 to confirm current hours before visiting.",
+    a: "Public listings show daily hours of 7:00 AM to 8:00 PM. Please call +1 323-433-4105 before visiting to confirm current visitor hours.",
+  },
+  {
+    q: "Can I discuss overnight care or special requirements?",
+    a: "Yes. Add your questions to the inquiry message or call the team before booking so you can discuss your dog's needs and the arrangements available.",
   },
 ] as const;
