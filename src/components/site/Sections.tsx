@@ -263,18 +263,49 @@ export function ServiceDetails() {
 }
 
 export function Suites() {
+  const pricingOptions = [
+    {
+      title: "Dog Day Care",
+      service: "Dog Day Care",
+      description: "Ask about current day-care rates and the days you have in mind.",
+    },
+    {
+      title: "Overnight Boarding",
+      service: "Dog Boarding",
+      description: "Share your check-in and check-out dates to ask about current rates and availability.",
+    },
+    {
+      title: "Dog Walking & Group Hikes",
+      service: "Dog Walking",
+      description: "Ask about walk schedules, group-hike arrangements and current rates.",
+    },
+  ] as const;
+
   return (
     <section className={section}>
       <div className={wrap}>
-        <div className="mx-auto max-w-2xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft">
-          <h2 className="text-2xl">Ask us about boarding options and rates</h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            Suite details and pricing have not been published yet. Contact Pelu2 Dog Club for current availability and rates.
+        <div className="mx-auto max-w-3xl text-center">
+          <Eyebrow>Clear, current information</Eyebrow>
+          <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">Pricing for the care you need</h2>
+          <p className="mt-5 leading-relaxed text-muted-foreground">
+            Pelu2 Dog Club has not published a confirmed rate card online. Choose a service below and send an inquiry for current pricing and availability—no estimated or unverified prices are presented as business rates.
           </p>
-          <Link to="/contact" search={{ service: "Dog Boarding" }} className={`${btn.accent} mt-6`}>
-            Ask about availability <ArrowRight aria-hidden="true" />
-          </Link>
         </div>
+        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+          {pricingOptions.map((option) => (
+            <li key={option.service} className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-soft">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta-deep">Current rate by inquiry</p>
+              <h3 className="mt-4 font-serif text-3xl">{option.title}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{option.description}</p>
+              <Link to="/contact" search={{ service: option.service }} className={`${btn.accent} mt-7 w-full`}>
+                Request pricing <ArrowRight aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+          An inquiry is not a reservation. The team must confirm the rate, availability and arrangements with you directly.
+        </p>
       </div>
     </section>
   );
@@ -321,7 +352,7 @@ export function ReviewsSummary() {
           <Eyebrow>Reviews</Eyebrow>
           <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">Client Love</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            Pelu2 Dog Club is publicly listed at 5.0 stars from 18 Google reviews. Only genuine customer feedback is featured on this page.
+            Public business directories currently show a 5.0-star Google rating. Review totals vary between listings, so no review count is stated here. Only genuine customer feedback is featured on this page.
           </p>
           <Link to="/reviews" className={`${btn.outline} mt-7`}>
             Go to reviews
