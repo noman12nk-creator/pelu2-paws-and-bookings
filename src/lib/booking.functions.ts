@@ -5,9 +5,17 @@ import { bookingSchema } from "./booking-schema";
 export const submitBookingInquiry = createServerFn({ method: "POST" })
   .inputValidator((d) => bookingSchema.parse(d))
   .handler(async ({ data }) => {
-    // Server clock is UTC; allow one day of slack so a visitor's local "today" is never rejected.
-    const earliest = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    // Validate against the business's local calendar date, not the server's UTC date.
+    const earliest = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Los_Angeles",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
     if (data.checkIn < earliest) return { ok: false as const };
+
+    // Reject bot submissions before persistence and notification.
+    if (data.website) return { ok: true as const };
 
     const id = crypto.randomUUID();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -27,9 +35,8 @@ export const submitBookingInquiry = createServerFn({ method: "POST" })
       console.error("booking inquiry insert failed", error.message);
       return { ok: false as const };
     }
-    if (data.website) return { ok: true as const }; // a bot: stored, not emailed
-
-    await notifyOwner(
+    try {
+      await notifyOwner(
       {
         subject: "New booking inquiry — Pelu2 Dog Club website",
         text: [
@@ -45,7 +52,14 @@ export const submitBookingInquiry = createServerFn({ method: "POST" })
         ].join("\n"),
         replyTo: data.email,
       },
-      { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `booking-${id}` },
-    );
+        { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `booking-${id}` },
+      );
+    } catch (notificationError) {
+      // The inquiry is already saved. Do not report failure and encourage duplicate submissions.
+      console.error(
+        "booking inquiry notification failed",
+        notificationError instanceof Error ? notificationError.message : "unknown error",
+      );
+    }
     return { ok: true as const };
   });
