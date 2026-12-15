@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitBookingInquiry } from "@/lib/booking.functions";
-import { toIsoDate, validateBooking, type BookingErrors, type BookingInput } from "@/lib/booking-schema";
+import { getBusinessToday, validateBooking, type BookingErrors, type BookingInput } from "@/lib/booking-schema";
 import { business, serviceNames } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 import { Eyebrow, btn } from "./shared";
@@ -50,6 +50,8 @@ function Field({
 
 export function Booking({ defaultService = "" }: { defaultService?: string }) {
   const [errors, setErrors] = useState<BookingErrors>({});
+  const [checkInDate, setCheckInDate] = useState("");
+  const businessToday = getBusinessToday();
   const submit = useServerFn(submitBookingInquiry);
   const mutation = useMutation({ mutationFn: (data: BookingInput) => submit({ data }) });
   const sent = mutation.data?.ok === true;
@@ -59,7 +61,7 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
     e.preventDefault();
     if (mutation.isPending) return;
     const raw = Object.fromEntries(new FormData(e.currentTarget).entries());
-    const result = validateBooking(raw, toIsoDate(new Date()));
+    const result = validateBooking(raw, businessToday);
     if (!result.ok) {
       setErrors(result.errors);
       const first = Object.keys(result.errors)[0];
@@ -169,10 +171,10 @@ export function Booking({ defaultService = "" }: { defaultService?: string }) {
                 </select>
               </Field>
               <Field name="checkIn" label="Check-in Date" error={errors.checkIn}>
-                <Input {...aria("checkIn")} type="date" className={fieldClass} />
+                <Input {...aria("checkIn")} type="date" min={businessToday} onChange={(event) => setCheckInDate(event.currentTarget.value)} className={fieldClass} />
               </Field>
               <Field name="checkOut" label="Check-out Date" error={errors.checkOut}>
-                <Input {...aria("checkOut")} type="date" className={fieldClass} />
+                <Input {...aria("checkOut")} type="date" min={checkInDate || businessToday} className={fieldClass} />
               </Field>
               <Field name="phone" label="Phone Number" error={errors.phone}>
                 <Input {...aria("phone")} type="tel" autoComplete="tel" maxLength={30} className={fieldClass} />
