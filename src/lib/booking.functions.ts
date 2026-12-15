@@ -6,12 +6,14 @@ export const submitBookingInquiry = createServerFn({ method: "POST" })
   .inputValidator((d) => bookingSchema.parse(d))
   .handler(async ({ data }) => {
     // Validate against the business's local calendar date, not the server's UTC date.
-    const earliest = new Intl.DateTimeFormat("en-CA", {
+    const dateParts = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/Los_Angeles",
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
-    }).format(new Date());
+    }).formatToParts(new Date());
+    const datePart = (type: string) => dateParts.find((part) => part.type === type)?.value ?? "";
+    const earliest = `${datePart("year")}-${datePart("month")}-${datePart("day")}`;
     if (data.checkIn < earliest) return { ok: false as const };
 
     // Reject bot submissions before persistence and notification.
@@ -37,21 +39,21 @@ export const submitBookingInquiry = createServerFn({ method: "POST" })
     }
     try {
       await notifyOwner(
-      {
-        subject: "New booking inquiry — Pelu2 Dog Club website",
-        text: [
-          `Owner: ${data.ownerName}`,
-          `Dog: ${data.dogName} (${data.dogBreedSize})`,
-          `Service: ${data.service}`,
-          `Check-in: ${data.checkIn}`,
-          `Check-out: ${data.checkOut}`,
-          `Phone: ${data.phone}`,
-          `Email: ${data.email}`,
-          "",
-          data.message || "(no additional message)",
-        ].join("\n"),
-        replyTo: data.email,
-      },
+        {
+          subject: "New booking inquiry — Pelu2 Dog Club website",
+          text: [
+            `Owner: ${data.ownerName}`,
+            `Dog: ${data.dogName} (${data.dogBreedSize})`,
+            `Service: ${data.service}`,
+            `Check-in: ${data.checkIn}`,
+            `Check-out: ${data.checkOut}`,
+            `Phone: ${data.phone}`,
+            `Email: ${data.email}`,
+            "",
+            data.message || "(no additional message)",
+          ].join("\n"),
+          replyTo: data.email,
+        },
         { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `booking-${id}` },
       );
     } catch (notificationError) {
